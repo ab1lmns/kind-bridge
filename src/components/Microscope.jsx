@@ -192,7 +192,7 @@ function FindPair({ t, lang, onDone }) {
         {MICRO_TASKS.map((_, k) => (
           <span
             key={k}
-            className={`h-1.5 flex-1 rounded-full transition ${
+            className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
               k < i ? 'bg-teal-500' : k === i ? 'bg-teal-400' : 'bg-teal-900/10'
             }`}
           />
@@ -244,7 +244,7 @@ function FindPair({ t, lang, onDone }) {
                 key={k}
                 onClick={() => pick(seg.c)}
                 disabled={answered}
-                className={`mx-0.5 rounded-lg px-1.5 py-1 font-bold transition ${styles[state]}`}
+                className={`mx-0.5 rounded-lg px-1.5 py-1 font-bold transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-0.5 ${styles[state]}`}
               >
                 {seg.t}
               </button>
@@ -277,7 +277,7 @@ function FindPair({ t, lang, onDone }) {
 function Chip({ active, ...props }) {
   return (
     <button
-      className={`shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition ${
+      className={`shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 ${
         active
           ? 'border-teal-600 bg-teal-600 text-white'
           : 'border-teal-200 bg-white text-teal-800 hover:border-teal-400'

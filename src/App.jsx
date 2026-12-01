@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { makeT } from './i18n'
 import { FINALE, LOCATIONS, PROLOGUE } from './data/story'
 import { getLastName, loadProfile, saveProfile, setLastName } from './profiles'
-import { Button, Card, ProgressBar } from './components/ui'
+import { Button, Modal, ProgressBar } from './components/ui'
 import Menu from './components/Menu'
 import NameGate from './components/NameGate'
 import Journey, { PlankShelf } from './components/Journey'
@@ -125,6 +125,9 @@ export default function App() {
     setScene({ t: 'prologue' })
   }
 
+  // Каждая смена сцены — мягкое растворение (ключ заставляет React начать анимацию заново)
+  const sceneKey = `${scene.t}-${scene.id ?? ''}`
+  const content = (() => {
   // ——— Заставка: полностью свой экран, без шапки ———
   if (scene.t === 'menu')
     return (
@@ -264,25 +267,38 @@ export default function App() {
       {aboutOpen && <AboutModal t={t} onClose={() => setAboutOpen(false)} />}
     </Shell>
   )
+  })()
+
+  return (
+    <div key={sceneKey} className="animate-fade">
+      {content}
+    </div>
+  )
 }
 
 function Shell({ t, lang, setLang, planks, onMap, onMenu, title, bare, children }) {
   return (
     <div className="min-h-dvh bg-[radial-gradient(ellipse_at_top,#e6fffa_0%,#f0f9f6_45%,#eef7ff_100%)]">
-      <header className="no-print sticky top-0 z-40 border-b border-teal-900/5 bg-white/85 backdrop-blur-md">
+      {/* мягкие цветные пятна на фоне */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute -top-24 -left-24 size-80 rounded-full bg-teal-300/25 blur-3xl" />
+        <div className="absolute top-1/3 -right-28 size-96 rounded-full bg-amber-200/30 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/4 size-96 rounded-full bg-sky-200/30 blur-3xl" />
+      </div>
+      <header className="no-print sticky top-0 z-40 border-b border-white/60 bg-white/70 shadow-[0_6px_24px_-16px_rgba(15,60,55,0.35)] backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-4 py-2">
           <button
             onClick={onMenu}
             aria-label={t('app.title')}
-            className="shrink-0 rounded-lg text-2xl transition hover:scale-110"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-100 to-teal-100 text-2xl shadow-sm ring-1 ring-white transition duration-300 hover:scale-110 hover:rotate-[-6deg] active:scale-95"
           >
             🌉
           </button>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm leading-tight font-extrabold text-teal-950">
+            <span className="block truncate text-sm leading-tight font-black text-teal-950">
               {title || t('app.title')}
             </span>
-            <span className="block text-[11px] leading-tight text-teal-700/60">
+            <span className="block text-[11px] leading-tight font-semibold text-teal-700/60">
               🪵 {planks}/{LOCATIONS.length} · {t('journey.planks')}
             </span>
           </span>
@@ -294,7 +310,7 @@ function Shell({ t, lang, setLang, planks, onMap, onMenu, title, bare, children 
           )}
           <button
             onClick={() => setLang(lang === 'ru' ? 'kk' : 'ru')}
-            className="shrink-0 rounded-xl border-2 border-teal-200 px-3 py-1.5 text-xs font-bold text-teal-800 transition hover:border-teal-400"
+            className="shrink-0 rounded-xl border-2 border-teal-200 bg-white/80 px-3 py-1.5 text-xs font-black text-teal-800 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md active:scale-95"
           >
             {lang === 'ru' ? 'ҚАЗ' : 'РУС'}
           </button>
@@ -305,24 +321,24 @@ function Shell({ t, lang, setLang, planks, onMap, onMenu, title, bare, children 
           </div>
         )}
       </header>
-      <main>{children}</main>
+      <main className="relative">{children}</main>
     </div>
   )
 }
 
 function AboutModal({ t, onClose }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-teal-950/40 p-3 backdrop-blur-sm sm:items-center"
-      onClick={onClose}
-    >
-      <Card className="w-full max-w-lg animate-rise p-5" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-lg font-extrabold text-teal-950">{t('about.title')}</h3>
-        <p className="mt-2 text-sm/relaxed text-teal-900/80">{t('about.text')}</p>
-        <Button className="mt-4 w-full" onClick={onClose}>
-          {t('about.close')}
-        </Button>
-      </Card>
-    </div>
+    <Modal onClose={onClose}>
+      <div className="flex items-center gap-3">
+        <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-100 to-teal-100 text-2xl">
+          🏫
+        </span>
+        <h3 className="text-lg font-black text-teal-950">{t('about.title')}</h3>
+      </div>
+      <p className="mt-3 text-sm/relaxed text-teal-900/80">{t('about.text')}</p>
+      <Button className="mt-5 w-full" onClick={onClose}>
+        {t('about.close')}
+      </Button>
+    </Modal>
   )
 }

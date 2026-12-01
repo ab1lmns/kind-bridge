@@ -47,7 +47,7 @@ function ListenPhase({ t, lang, speech, onDone }) {
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <button
           onClick={() => setSlow((v) => !v)}
-          className={`rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${
+          className={`rounded-full border-2 px-3 py-1.5 text-xs font-bold transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 ${
             slow ? 'border-teal-600 bg-teal-600 text-white' : 'border-teal-200 bg-white text-teal-800'
           }`}
         >
@@ -122,7 +122,7 @@ function Quiz({ t, lang, onDone }) {
         {LISTEN_QUIZ.map((_, k) => (
           <span
             key={k}
-            className={`h-1.5 flex-1 rounded-full transition ${
+            className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
               k < i ? 'bg-teal-500' : k === i ? 'bg-teal-400' : 'bg-teal-900/10'
             }`}
           />
@@ -153,7 +153,7 @@ function Quiz({ t, lang, onDone }) {
               key={idx}
               onClick={() => pick(idx)}
               disabled={answered}
-              className={`flex items-center gap-3 rounded-2xl p-4 text-left ring-2 transition ${styles[state]}`}
+              className={`flex items-center gap-3 rounded-2xl p-4 text-left ring-2 transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-0.5 enabled:hover:shadow-md enabled:active:scale-[0.98] ${styles[state]}`}
             >
               <span className="text-lg">
                 {state === 'right' ? '✅' : state === 'wrong' ? '❌' : '🔤'}
@@ -193,7 +193,7 @@ function Row({ flag, text, label, active, onPlay, tone }) {
     <button
       onClick={onPlay}
       aria-label={label}
-      className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left transition active:scale-[0.99] ${tones[tone]} ${
+      className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${tones[tone]} ${
         active ? 'ring-2 ring-teal-500' : ''
       }`}
     >

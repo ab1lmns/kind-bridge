@@ -106,7 +106,7 @@ function Badge({ t, lang, scores, badgeName, setBadgeName, draft, setDraft, onHo
               onChange={(e) => setDraft(e.target.value)}
               placeholder={t('finish.namePlaceholder')}
               maxLength={40}
-              className="mt-2 w-full rounded-2xl border-2 border-teal-200 px-4 py-3 text-base font-semibold text-teal-950 outline-none focus:border-teal-500"
+              className="mt-2 w-full rounded-2xl border-2 border-teal-200 px-4 py-3 text-base font-semibold text-teal-950 outline-none transition duration-300 focus:border-teal-400 focus:shadow-[0_0_0_5px_rgba(45,212,191,0.18)]"
             />
             <Button
               className="mt-3 w-full"
@@ -120,10 +120,21 @@ function Badge({ t, lang, scores, badgeName, setBadgeName, draft, setDraft, onHo
         </>
       ) : (
         <>
-          <div className="mt-2 rounded-3xl bg-gradient-to-br from-amber-200 via-yellow-100 to-emerald-100 p-1.5 shadow-xl shadow-amber-500/20">
+          <div className="animate-scale-in mt-2 rounded-3xl bg-gradient-to-br from-amber-200 via-yellow-100 to-emerald-100 p-1.5 shadow-[0_30px_60px_-20px_rgba(217,119,6,0.45)]">
             <div className="rounded-[20px] border-2 border-dashed border-amber-500/40 bg-white/70 px-5 py-7 text-center">
-              <div className="mx-auto grid size-24 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-orange-400 text-5xl shadow-lg shadow-amber-500/30 ring-4 ring-white">
-                🌉
+              <div className="relative mx-auto size-24">
+                <div
+                  className="animate-spin-slow pointer-events-none absolute -inset-10 opacity-60"
+                  style={{
+                    background:
+                      'repeating-conic-gradient(from 0deg, rgba(251,191,36,0.55) 0deg 10deg, transparent 10deg 24deg)',
+                    maskImage: 'radial-gradient(circle, black 30%, transparent 70%)',
+                    WebkitMaskImage: 'radial-gradient(circle, black 30%, transparent 70%)',
+                  }}
+                />
+                <div className="animate-pop sheen sheen-auto relative grid size-24 place-items-center rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-orange-400 text-5xl shadow-[0_14px_30px_-8px_rgba(217,119,6,0.6),inset_0_3px_0_rgba(255,255,255,0.5)] ring-4 ring-white [animation-delay:0.2s]">
+                  🌉
+                </div>
               </div>
               <div className="mt-4 text-[11px] font-bold tracking-[0.2em] text-amber-700/70 uppercase">
                 {lang === 'kk' ? 'Құрметті белгі' : 'Почётный значок'}
@@ -207,7 +218,7 @@ function Badge({ t, lang, scores, badgeName, setBadgeName, draft, setDraft, onHo
                 </div>
                 <div className="mt-1 h-4 overflow-hidden rounded-lg bg-teal-900/5">
                   <div
-                    className={`h-full rounded-lg transition-all duration-700 ${meta.dot}`}
+                    className={`h-full origin-left animate-[grow-x_1.2s_cubic-bezier(0.16,1,0.3,1)_0.3s_backwards] rounded-lg ${meta.dot}`}
                     style={{ width: `${m.percent}%` }}
                   />
                 </div>
@@ -226,7 +237,7 @@ function Badge({ t, lang, scores, badgeName, setBadgeName, draft, setDraft, onHo
 
 function Stat({ emoji, value, label }) {
   return (
-    <div className="rounded-2xl bg-white p-3 text-center shadow-sm ring-1 ring-teal-900/5">
+    <div className="rounded-2xl bg-white p-3 text-center shadow-sm ring-1 ring-teal-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div className="text-xl">{emoji}</div>
       <div className="text-lg font-black text-teal-950">{value}</div>
       <div className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-teal-800/50">{label}</div>
@@ -246,14 +257,16 @@ function FinalBridge({ built, crossing, lang }) {
   })
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block w-full bg-gradient-to-b from-sky-100 to-sky-50">
+    <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-hidden bg-gradient-to-b from-sky-100 to-sky-50">
+      <circle cx="316" cy="26" r="22" fill="#fde68a" opacity="0.35" className="animate-pulse" />
       <circle cx="316" cy="26" r="14" fill="#fde68a" />
       <rect x="0" y={y0 + 14} width={W} height={H - y0 - 14} fill="#7dd3fc" />
       <path
-        d={`M0 ${y0 + 19} q 30 6 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0`}
+        d={`M0 ${y0 + 19} q 30 6 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0`}
         stroke="#38bdf8"
         strokeWidth="3"
         fill="none"
+        style={{ animation: 'wave 3s linear infinite' }}
       />
       <rect x="0" y={y0} width="42" height={H - y0} rx="4" fill="#86efac" />
       <rect x={W - 42} y={y0} width="42" height={H - y0} rx="4" fill="#86efac" />

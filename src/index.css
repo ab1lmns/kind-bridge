@@ -2,16 +2,39 @@
 
 @theme {
   --font-sans: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-  --animate-shake: shake 0.4s ease-in-out;
-  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-pop: pop 0.5s var(--ease-spring) backwards;
+  --animate-shake: shake 0.45s ease-in-out;
+  --animate-rise: rise 0.6s var(--ease-out-expo) backwards;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-fade: fade 0.5s ease-out both;
+  --animate-scale-in: scale-in 0.45s var(--ease-out-expo) backwards;
+  --animate-kenburns: kenburns 28s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-glow: glow 2.4s ease-in-out infinite;
+  --animate-ring: ring 2s var(--ease-out-expo) infinite;
+  --animate-drift: drift 40s linear infinite;
+  --animate-sway: sway 4s ease-in-out infinite;
+  --animate-bounce-soft: bounce-soft 2.2s ease-in-out infinite;
+  --animate-unroll: unroll 0.6s var(--ease-out-expo) backwards;
+  --animate-drop: drop 0.8s var(--ease-spring) backwards;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
 }
+
+/* ——— Ключевые кадры ——— */
 
 @keyframes pop {
   0% {
-    transform: scale(0.7);
+    transform: scale(0.6);
     opacity: 0;
+  }
+  60% {
+    opacity: 1;
   }
   100% {
     transform: scale(1);
@@ -25,27 +48,29 @@
     transform: translateX(0);
   }
   20% {
-    transform: translateX(-7px);
+    transform: translateX(-8px) rotate(-1deg);
   }
   40% {
-    transform: translateX(7px);
+    transform: translateX(7px) rotate(1deg);
   }
   60% {
     transform: translateX(-4px);
   }
   80% {
-    transform: translateX(4px);
+    transform: translateX(3px);
   }
 }
 
 @keyframes rise {
   from {
-    transform: translateY(14px);
+    transform: translateY(18px) scale(0.985);
     opacity: 0;
+    filter: blur(4px);
   }
   to {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
+    filter: blur(0);
   }
 }
 
@@ -59,10 +84,199 @@
   }
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
+@keyframes scale-in {
+  from {
+    transform: scale(0.92) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.04) translate(0, 0);
+  }
+  to {
+    transform: scale(1.14) translate(-1.5%, -1.5%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 10px 30px -8px rgba(245, 158, 11, 0.55),
+      0 0 0 0 rgba(252, 211, 77, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 14px 40px -6px rgba(245, 158, 11, 0.7),
+      0 0 0 10px rgba(252, 211, 77, 0);
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes bounce-soft {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-8px) scale(1.04);
+  }
+  60% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 50% 0 50% round 12px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 12px);
+    opacity: 1;
+  }
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-60px) rotate(-8deg) scale(0.9);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sparkle-up {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ——— База ——— */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f0f9f6;
+  color: #143a34;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #fde68a;
+  color: #422006;
+}
+
+/* В Tailwind 4 у кнопок по умолчанию обычный курсор — возвращаем «руку» */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+/* Аккуратная рамка фокуса для клавиатуры */
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Приятная прокрутка внутри карточек на телефоне */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Тонкий полупрозрачный скроллбар */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 118, 110, 0.35) transparent;
+}
+
+@layer components {
 /* Заголовок на заставке — как на обложке книги: с тёмной обводкой */
 .title-shadow {
   text-shadow:
@@ -74,19 +288,164 @@ html {
     2px 0 0 #0b4f4a,
     0 -2px 0 #0b4f4a,
     -2px 0 0 #0b4f4a,
-    0 8px 16px rgba(4, 47, 46, 0.35);
+    0 10px 24px rgba(4, 47, 46, 0.45);
 }
 
-body {
-  margin: 0;
-  background: #f0f9f6;
-  color: #143a34;
-  -webkit-tap-highlight-color: transparent;
+/* Золотое тиснение для слова «доброты» */
+.title-gold {
+  background: linear-gradient(180deg, #fff7c2 0%, #fcd34d 45%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0 #0b4f4a) drop-shadow(-2px -2px 0 #0b4f4a)
+    drop-shadow(2px -2px 0 #0b4f4a) drop-shadow(-2px 2px 0 #0b4f4a)
+    drop-shadow(0 10px 18px rgba(4, 47, 46, 0.5));
 }
 
-/* Приятная прокрутка внутри карточек на телефоне */
-* {
-  -webkit-overflow-scrolling: touch;
+/* Появление детей по очереди: родителю — класс .stagger */
+.stagger > * {
+  animation: rise 0.6s var(--ease-out-expo) backwards;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.22s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.28s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.34s;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 0.4s;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 0.46s;
+}
+.stagger > *:nth-child(n + 9) {
+  animation-delay: 0.52s;
+}
+
+/* Блик, пробегающий по кнопке */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.8s var(--ease-out-expo);
+  pointer-events: none;
+}
+.sheen:hover:not(:disabled)::after {
+  transform: translateX(360%) skewX(-18deg);
+}
+
+/* Блик, бегущий сам по себе (для главной кнопки) */
+.sheen-auto::after {
+  animation: sheen-run 3.6s ease-in-out infinite;
+}
+
+/* Бумага старой книги — тонкая зернистость */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(120, 80, 30, 0.07) 1px, transparent 1px),
+    radial-gradient(rgba(120, 80, 30, 0.05) 1px, transparent 1px);
+  background-size:
+    6px 6px,
+    9px 9px;
+  background-position:
+    0 0,
+    3px 4px;
+}
+
+/* Плавающие искорки на заставке */
+.sparkle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff7c2 0%, rgba(252, 211, 77, 0.6) 45%, transparent 70%);
+  animation: sparkle-up linear infinite;
+  pointer-events: none;
+}
+
+/* Дорога на карте «бежит» */
+.road-flow {
+  animation: road-flow 1.6s linear infinite;
+}
+
+/* Вода на карте мерцает */
+.water-shine {
+  animation: water-shine 3.5s ease-in-out infinite;
+}
+
+/* Облака на карте плывут */
+.cloud-drift {
+  animation: cloud-drift 18s ease-in-out infinite alternate;
+}
+}
+
+@keyframes sheen-run {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(360%) skewX(-18deg);
+  }
+}
+@keyframes road-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes water-shine {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+/* Кто не любит движение — получает спокойную версию */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {
@@ -95,5 +454,32 @@ body {
   }
   body {
     background: #fff;
+  }
+  * {
+    animation: none !important;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-60px);
   }
 }

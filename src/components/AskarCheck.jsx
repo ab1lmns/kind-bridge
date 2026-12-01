@@ -39,7 +39,7 @@ export default function AskarCheck({ t, lang, onComplete }) {
         {ASKAR_EPISODES.map((_, i) => (
           <span
             key={i}
-            className={`h-1.5 flex-1 rounded-full transition ${
+            className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
               i < epIndex ? 'bg-teal-500' : i === epIndex ? 'bg-teal-400' : 'bg-teal-900/10'
             }`}
           />
@@ -64,7 +64,7 @@ export default function AskarCheck({ t, lang, onComplete }) {
           return (
             <Card
               key={l.key}
-              className={`p-3 transition ${
+              className={`p-3 transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 checked ? (isRight ? 'ring-2 ring-emerald-300' : 'ring-2 ring-rose-300') : ''
               }`}
             >
@@ -144,7 +144,7 @@ function Toggle({ active, tone, children, ...props }) {
   }
   return (
     <button
-      className={`size-9 rounded-xl text-sm font-black transition active:scale-95 disabled:opacity-60 ${tones[tone]}`}
+      className={`size-9 rounded-xl text-sm font-black transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-0.5 enabled:hover:scale-105 active:scale-95 disabled:opacity-60 ${tones[tone]}`}
       {...props}
     >
       {children}

@@ -54,12 +54,12 @@ export default function Journey({
   return (
     <div className="min-h-dvh bg-[#3a2515] bg-[radial-gradient(ellipse_at_center,#4a3020_0%,#2b1a0e_100%)] px-2 py-3 sm:px-4 sm:py-5">
       {/* Обложка книги */}
-      <div className="mx-auto w-full max-w-md rounded-[26px] bg-gradient-to-b from-[#7a4f28] to-[#5c3a1c] p-2 shadow-2xl ring-2 ring-[#2f1d0f] lg:max-w-7xl lg:p-3">
+      <div className="animate-scale-in mx-auto w-full max-w-md rounded-[26px] bg-gradient-to-b from-[#7a4f28] to-[#5c3a1c] p-2 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.15)] ring-2 ring-[#2f1d0f] lg:max-w-7xl lg:p-3">
         {/* Страница */}
-        <div className="relative overflow-hidden rounded-[18px] bg-[#f7e8c9] shadow-inner ring-1 ring-[#c9a227]/50">
+        <div className="paper-grain relative overflow-hidden rounded-[18px] bg-[#f7e8c9] shadow-[inset_0_0_40px_rgba(140,95,40,0.25)] ring-1 ring-[#c9a227]/50">
           <PageTexture />
 
-          <div className="relative px-3 pt-3 pb-4 lg:px-6 lg:pt-4 lg:pb-5">
+          <div className="stagger relative px-3 pt-3 pb-4 lg:px-6 lg:pt-4 lg:pb-5">
             <ScrollHeader
               t={t}
               lang={lang}
@@ -121,7 +121,7 @@ function MapBoard({ variant, t, lang, done, currentIndex, allDone, onOpen, onFin
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl ring-2 ring-[#a9762f]/40 ${
+      className={`relative w-full overflow-hidden rounded-2xl shadow-[inset_0_0_30px_rgba(90,60,20,0.25),0_8px_20px_-12px_rgba(90,60,20,0.6)] ring-2 ring-[#a9762f]/40 ${
         wide ? 'aspect-[700/460]' : 'aspect-[400/700]'
       }`}
     >
@@ -137,6 +137,7 @@ function MapBoard({ variant, t, lang, done, currentIndex, allDone, onOpen, onFin
           hint={loc.task[lang]}
           state={done[loc.id] ? 'done' : i === currentIndex ? 'current' : 'locked'}
           onClick={() => onOpen(loc.id)}
+          delay={0.15 + i * 0.09}
         />
       ))}
 
@@ -148,6 +149,7 @@ function MapBoard({ variant, t, lang, done, currentIndex, allDone, onOpen, onFin
         hint={allDone ? t('journey.finaleReady') : t('journey.finaleLocked')}
         state={allDone ? 'current' : 'locked'}
         onClick={onFinale}
+        delay={0.15 + LOCATIONS.length * 0.09}
         big
       />
     </div>
@@ -164,7 +166,7 @@ function ScrollHeader({ t, lang, setLang, onMenu, planks, total }) {
       <button
         onClick={onMenu}
         aria-label={t('app.title')}
-        className="shrink-0 text-xl transition hover:scale-110"
+        className="shrink-0 text-xl transition duration-300 hover:scale-110 hover:-rotate-6 active:scale-95"
       >
         📕
       </button>
@@ -178,7 +180,7 @@ function ScrollHeader({ t, lang, setLang, onMenu, planks, total }) {
       </div>
       <button
         onClick={() => setLang(lang === 'ru' ? 'kk' : 'ru')}
-        className="shrink-0 rounded-md border-2 border-[#b8863b] bg-[#fdf3dc] px-2 py-1 font-serif text-[11px] font-black text-[#6b3f16]"
+        className="shrink-0 rounded-md border-2 border-[#b8863b] bg-[#fdf3dc] px-2 py-1 font-serif text-[11px] font-black text-[#6b3f16] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white active:scale-95"
       >
         {lang === 'ru' ? 'ҚАЗ' : 'РУС'}
       </button>
@@ -215,7 +217,7 @@ function CurrentCard({ t, lang, currentIndex, allDone, onOpen, onFinale }) {
         {allDone ? t('journey.finaleReady') : `${t('journey.stop')} ${currentIndex + 1}`}
       </div>
       <div className="mt-2 flex items-center gap-3">
-        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#ffd66b] to-[#e8a020] text-2xl shadow ring-4 ring-[#a86a12]">
+        <span className="animate-bounce-soft grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#ffd66b] to-[#e8a020] text-2xl shadow ring-4 ring-[#a86a12]">
           {allDone ? '🌉' : loc.emoji}
         </span>
         <div className="min-w-0">
@@ -229,7 +231,7 @@ function CurrentCard({ t, lang, currentIndex, allDone, onOpen, onFinale }) {
       </div>
       <button
         onClick={() => (allDone ? onFinale() : onOpen(loc.id))}
-        className="mt-3 w-full rounded-lg border-2 border-[#8a5a2c] bg-gradient-to-b from-[#e8b877] to-[#c58c46] py-2 font-serif text-sm font-black text-[#4a2c0c] shadow transition hover:brightness-105 active:scale-[0.98]"
+        className="sheen mt-3 w-full rounded-lg border-2 border-[#8a5a2c] bg-gradient-to-b from-[#efc48a] to-[#c58c46] py-2 font-serif text-sm font-black text-[#4a2c0c] shadow-[0_6px_14px_-6px_rgba(74,44,12,0.7),inset_0_1px_0_rgba(255,255,255,0.45)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98]"
       >
         ▶ {t('nav.go')}
       </button>
@@ -257,12 +259,13 @@ function Legend({ t }) {
 }
 
 // ——— Точка на карте ———
-function Spot({ t, spot, emoji, title, hint, state, onClick, big }) {
+function Spot({ t, spot, emoji, title, hint, state, onClick, big, delay = 0 }) {
   const locked = state === 'locked'
+  const current = state === 'current'
   const rings = {
-    done: 'from-[#8fd46a] to-[#4e9a3a] ring-[#2f6b22]',
-    current: 'from-[#ffd66b] to-[#e8a020] ring-[#a86a12]',
-    locked: 'from-[#cfc3ab] to-[#a3947b] ring-[#7c6f5a]',
+    done: 'from-[#a6e47f] to-[#4e9a3a] ring-[#2f6b22]',
+    current: 'from-[#ffe08a] to-[#e8a020] ring-[#a86a12]',
+    locked: 'from-[#d8cdb6] to-[#a3947b] ring-[#7c6f5a]',
   }
   return (
     <div
@@ -272,39 +275,53 @@ function Spot({ t, spot, emoji, title, hint, state, onClick, big }) {
       <button
         onClick={onClick}
         disabled={locked}
-        className="relative flex w-28 flex-col items-center focus:outline-none disabled:cursor-not-allowed lg:w-32"
+        className="group animate-pop relative flex w-28 flex-col items-center focus:outline-none disabled:cursor-not-allowed lg:w-32"
+        style={{ animationDelay: `${delay}s` }}
       >
-        <span
-          className={`grid place-items-center rounded-full bg-gradient-to-b shadow-lg ring-4 transition ${
-            rings[state]
-          } ${big ? 'size-16 text-3xl lg:size-20 lg:text-4xl' : 'size-14 text-2xl lg:size-16 lg:text-3xl'} ${
-            state === 'current' ? 'animate-pulse' : ''
-          } ${locked ? '' : 'hover:scale-110 active:scale-95'}`}
-        >
-          {locked ? '🔒' : emoji}
+        <span className="relative">
+          {current && (
+            <>
+              <span className="animate-ring absolute inset-0 rounded-full bg-[#ffd66b]" />
+              <span className="animate-ring absolute inset-0 rounded-full bg-[#ffd66b] [animation-delay:1s]" />
+            </>
+          )}
+          <span
+            className={`relative grid place-items-center rounded-full bg-gradient-to-b shadow-[0_8px_16px_-6px_rgba(60,40,10,0.6),inset_0_2px_0_rgba(255,255,255,0.45)] ring-4 transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+              rings[state]
+            } ${big ? 'size-16 text-3xl lg:size-20 lg:text-4xl' : 'size-14 text-2xl lg:size-16 lg:text-3xl'} ${
+              current ? 'animate-bounce-soft' : ''
+            } ${locked ? 'grayscale-[0.4]' : 'group-hover:scale-115 group-hover:-rotate-6 group-active:scale-95'}`}
+          >
+            {locked ? '🔒' : emoji}
+            {state === 'done' && (
+              <span className="absolute -right-1 -bottom-1 grid size-5 place-items-center rounded-full bg-white text-[11px] shadow ring-2 ring-[#4e9a3a]">
+                ✓
+              </span>
+            )}
+          </span>
         </span>
 
         <span
-          className={`mt-1 max-w-full rounded-md border px-1.5 py-0.5 text-center font-serif text-[11px] leading-tight font-black shadow-sm lg:text-xs ${
+          className={`mt-1.5 max-w-full rounded-md border px-1.5 py-0.5 text-center font-serif text-[11px] leading-tight font-black shadow-sm transition duration-300 lg:text-xs ${
             locked
               ? 'border-[#a3947b]/50 bg-[#efe6d2]/85 text-[#6d6152]'
-              : 'border-[#b8863b]/70 bg-[#fdf3dc]/95 text-[#5c3a12]'
+              : 'border-[#b8863b]/70 bg-[#fdf3dc]/95 text-[#5c3a12] group-hover:-translate-y-0.5 group-hover:shadow-md'
           }`}
         >
           {title}
         </span>
-        {state === 'current' && (
-          <span className="mt-0.5 rounded-full bg-[#e8a020] px-2 py-0.5 font-serif text-[9px] font-black text-white shadow lg:text-[10px]">
+        {current && (
+          <span className="mt-0.5 rounded-full bg-gradient-to-b from-[#f5b53a] to-[#d98c12] px-2 py-0.5 font-serif text-[9px] font-black tracking-wide text-white shadow lg:text-[10px]">
             {t('journey.here')}
           </span>
         )}
-        {state === 'current' && !big && (
-          <span className="animate-float pointer-events-none absolute -top-4 -right-2 text-2xl drop-shadow lg:text-3xl">
+        {current && !big && (
+          <span className="animate-float pointer-events-none absolute -top-5 -right-2 text-2xl drop-shadow-[0_4px_4px_rgba(0,0,0,0.3)] lg:text-3xl">
             🧒
           </span>
         )}
         {!locked && (
-          <span className="mt-0.5 max-w-full rounded bg-white/70 px-1 text-center font-serif text-[9px] leading-tight text-[#6b5330] lg:text-[10px]">
+          <span className="mt-0.5 max-w-full rounded bg-white/75 px-1 text-center font-serif text-[9px] leading-tight text-[#6b5330] backdrop-blur-sm lg:text-[10px]">
             {hint}
           </span>
         )}
@@ -339,9 +356,10 @@ export function PlankShelf({ t, lang, done, floating }) {
             title={loc.plank[lang]}
             className={`relative h-9 flex-1 overflow-hidden rounded-md transition-all duration-500 lg:h-12 ${
               done[loc.id]
-                ? 'border border-[#8a5a2c] bg-gradient-to-b from-[#e8b877] via-[#d09a55] to-[#b87d3c] shadow-inner'
+                ? 'animate-drop border border-[#8a5a2c] bg-gradient-to-b from-[#efc48a] via-[#d09a55] to-[#b87d3c] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_3px_6px_rgba(0,0,0,0.3)] hover:-translate-y-0.5'
                 : 'border-2 border-dashed border-[#f7e8c9]/30'
             }`}
+            style={{ animationDelay: `${LOCATIONS.indexOf(loc) * 0.08}s` }}
           >
             {done[loc.id] && (
               <>
@@ -395,7 +413,7 @@ function Road({ d }) {
     <g strokeLinecap="round" fill="none">
       <path d={d} stroke="#cbb083" strokeWidth="26" />
       <path d={d} stroke="#eddcb6" strokeWidth="18" />
-      <path d={d} stroke="#ffffff" strokeWidth="2" strokeDasharray="10 14" opacity="0.5" />
+      <path d={d} stroke="#ffffff" strokeWidth="2" strokeDasharray="10 14" opacity="0.6" className="road-flow" />
     </g>
   )
 }
@@ -441,7 +459,7 @@ function MapArtTall() {
       <path d="M0 150 L60 92 L104 132 L150 74 L214 150 Z" fill="#b7c9d6" />
       <path d="M150 74 L182 108 L214 150 L150 150 Z" fill="#9fb3c4" />
       <path d="M240 150 L296 96 L352 150 Z" fill="#c3d3de" />
-      <g fill="#ffffff" opacity="0.85">
+      <g fill="#ffffff" opacity="0.9" className="cloud-drift">
         <ellipse cx="70" cy="46" rx="30" ry="13" />
         <ellipse cx="96" cy="38" rx="20" ry="11" />
         <ellipse cx="300" cy="52" rx="26" ry="11" />
@@ -452,7 +470,7 @@ function MapArtTall() {
       <path d="M0 470 Q120 442 230 472 T400 460 L400 700 L0 700 Z" fill="#7cb84c" opacity="0.5" />
 
       <path d="M400 96 C 350 130 372 190 344 240 C 316 292 356 330 400 356 L400 96 Z" fill="url(#t-water)" />
-      <path d="M400 110 C 362 140 380 192 356 240" stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.5" />
+      <path d="M400 110 C 362 140 380 192 356 240" stroke="#ffffff" strokeWidth="3" fill="none" className="water-shine" />
       <g>
         <path d="M318 112 Q356 76 396 108" stroke="#f2ead6" strokeWidth="9" fill="none" strokeLinecap="round" />
         <path d="M318 118 Q356 84 396 114" stroke="#cbbb99" strokeWidth="3" fill="none" />
@@ -503,7 +521,7 @@ function MapArtWide() {
       <path d="M40 130 L110 58 L162 106 L214 44 L288 130 Z" fill="#b7c9d6" />
       <path d="M214 44 L252 84 L288 130 L214 130 Z" fill="#9fb3c4" />
       <path d="M330 130 L392 66 L454 130 Z" fill="#c3d3de" />
-      <g fill="#ffffff" opacity="0.85">
+      <g fill="#ffffff" opacity="0.9" className="cloud-drift">
         <ellipse cx="120" cy="40" rx="34" ry="14" />
         <ellipse cx="150" cy="32" rx="22" ry="11" />
         <ellipse cx="520" cy="44" rx="30" ry="12" />
@@ -516,7 +534,7 @@ function MapArtWide() {
 
       {/* река справа и мост к родному берегу */}
       <path d="M700 20 C 660 80 690 150 656 210 C 622 272 664 350 700 400 L700 20 Z" fill="url(#w-water)" />
-      <path d="M700 40 C 668 92 692 156 662 212" stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.5" />
+      <path d="M700 40 C 668 92 692 156 662 212" stroke="#ffffff" strokeWidth="3" fill="none" className="water-shine" />
       <g>
         <path d="M604 74 Q652 34 700 62" stroke="#f2ead6" strokeWidth="10" fill="none" strokeLinecap="round" />
         <path d="M604 81 Q652 42 700 69" stroke="#cbbb99" strokeWidth="3" fill="none" />

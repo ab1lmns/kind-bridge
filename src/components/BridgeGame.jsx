@@ -170,7 +170,7 @@ function Column({ flag, items, field, picked, solved, wrong, onPick, tone }) {
             key={item.id}
             onClick={() => onPick(item.id)}
             disabled={isSolved}
-            className={`rounded-2xl px-3 py-3 text-sm leading-snug font-bold ring-2 transition ${
+            className={`rounded-2xl px-3 py-3 text-sm leading-snug font-bold ring-2 transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] enabled:hover:-translate-y-0.5 enabled:hover:shadow-md enabled:active:scale-[0.98] ${
               isSolved
                 ? 'bg-teal-900/5 text-teal-900/25 line-through ring-transparent'
                 : isPicked
